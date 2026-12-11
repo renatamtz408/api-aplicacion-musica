@@ -32,12 +32,12 @@ Route::middleware(JwtMiddleware::class)->group(function () {
     Route::get('/categorias', [CategoriaController::class, 'index']);
     Route::post('/categorias', [CategoriaController::class, 'store']);
     Route::get('/categorias/{id}', [CategoriaController::class, 'show']);
-    Route::put('/categorias/{categoria}', [CategoriaController::class, 'update']);
-    Route::delete('/categorias/{categoria}', [CategoriaController::class, 'destroy']);
+    Route::put('/categorias/{id}', [CategoriaController::class, 'update']);
+    Route::delete('/categorias/{id}', [CategoriaController::class, 'destroy']);
 
     Route::get('/platillos', [PlatilloController::class, 'index']);
     Route::post('/platillos', [PlatilloController::class, 'store']);
     Route::get('/platillos/{id}', [PlatilloController::class, 'show']);
-    Route::put('/platillos/{platillo}', [PlatilloController::class, 'update']);
-    Route::delete('/platillos/{platillo}', [PlatilloController::class, 'destroy']);
+    Route::put('/platillos/{id}', [PlatilloController::class, 'update']);
+    Route::delete('/platillos/{id}', [PlatilloController::class, 'destroy']);
 });
