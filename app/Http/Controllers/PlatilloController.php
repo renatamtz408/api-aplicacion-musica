@@ -54,8 +54,9 @@ class PlatilloController extends Controller
     ]);
 }
 
-    public function update(Request $request, Platillo $platillo): JsonResponse
+    public function update(Request $request, int $id): JsonResponse
     {
+        $platillo = Platillo::findOrFail($id);
         $validated = $request->validate([
             'categoria_id' => ['sometimes', 'required', 'integer', 'exists:categorias,id'],
             'nombre' => ['sometimes', 'required', 'string', 'max:120'],
@@ -72,8 +73,9 @@ class PlatilloController extends Controller
         ]);
     }
 
-    public function destroy(Platillo $platillo): JsonResponse
+    public function destroy(int $id): JsonResponse
     {
+        $platillo = Platillo::findOrFail($id);
         $platillo->delete();
 
         return response()->json([
