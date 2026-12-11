@@ -46,8 +46,9 @@ class CategoriaController extends Controller
     ]);
     }
 
-    public function update(Request $request, Categoria $categoria): JsonResponse
+    public function update(Request $request, int $id): JsonResponse
     {
+        $categoria = Categoria::findOrFail($id);
         $validated = $request->validate([
             'nombre' => ['sometimes', 'required', 'string', 'max:100', 'unique:categorias,nombre,' . $categoria->id],
             'descripcion' => ['nullable', 'string', 'max:500'],
@@ -61,8 +62,9 @@ class CategoriaController extends Controller
         ]);
     }
 
-    public function destroy(Categoria $categoria): JsonResponse
+    public function destroy(int $id): JsonResponse
     {
+        $categoria = Categoria::findOrFail($id);
         $categoria->delete();
 
         return response()->json([
